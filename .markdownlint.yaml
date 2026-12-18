@@ -1,0 +1,5 @@
+# markdownlint rules: https://github.com/DavidAnson/markdownlint/blob/main/doc/Rules.md
+default: true
+MD013: false   # long lines are fine in notes and tables
+MD033: false   # allow inline HTML (e.g. <details> for solutions)
+MD041: true    # every file starts with a top-level heading

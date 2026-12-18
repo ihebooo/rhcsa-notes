@@ -1,0 +1,31 @@
+name: Lint
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  markdownlint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: DavidAnson/markdownlint-cli2-action@v20
+        with:
+          globs: "**/*.md"
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Every objective folder is linked from the README
+        run: |
+          set -euo pipefail
+          rc=0
+          for d in [0-9][0-9]-*/ practice-exam/; do
+            if ! grep -q "](${d}README.md)" README.md; then
+              echo "::error::${d} is not linked from README.md"; rc=1
+            fi
+          done
+          exit "$rc"

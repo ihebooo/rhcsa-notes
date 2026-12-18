@@ -1,0 +1,65 @@
+# rhcsa-notes
+
+[![Lint](https://github.com/ihebooo/rhcsa-notes/actions/workflows/lint.yml/badge.svg)](https://github.com/ihebooo/rhcsa-notes/actions/workflows/lint.yml)
+[![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](LICENSE)
+
+My preparation for the **RHCSA exam (EX200, RHEL 9)**, written in public.
+One folder per exam objective: the commands I actually use, short explanations,
+and exercises with solutions you can run on a lab VM.
+
+> These are personal study notes, not official Red Hat material.
+> Always check the current exam objectives on the Red Hat website before you book the exam.
+
+## 📚 Exam objectives
+
+| # | Objective | Status |
+| --- | --- | --- |
+| 01 | [Understand and use essential tools](01-essential-tools/README.md) | planned |
+| 02 | [Create simple shell scripts](02-shell-scripts/README.md) | planned |
+| 03 | [Operate running systems](03-running-systems/README.md) | Day 44 |
+| 04 | [Configure local storage](04-local-storage/README.md) | Day 42 |
+| 05 | [Create and configure file systems](05-file-systems/README.md) | Day 42 |
+| 06 | [Deploy, configure and maintain systems](06-deploy-maintain/README.md) | Day 44 |
+| 07 | [Manage basic networking](07-networking/README.md) | Day 45 |
+| 08 | [Manage users and groups](08-users-groups/README.md) | Day 43 |
+| 09 | [Manage security](09-security/README.md) | Day 43 |
+| 10 | [Manage containers](10-containers/README.md) | Day 45 |
+| — | [Practice exam + `check.sh`](practice-exam/README.md) | Day 46 |
+
+## 🗓️ Study plan
+
+| Day | Topic | Output |
+| --- | --- | --- |
+| 41 | Repository, objectives, study plan | this README |
+| 42 | Storage: partitions, LVM create/extend, XFS, swap, `/etc/fstab` with UUIDs | commands + 5 exercises |
+| 43 | Users, groups, permissions, ACLs, SELinux contexts, booleans and ports | commands + exercises |
+| 44 | systemd services and targets, journald, cron, `at` and timers, rescue boot, root password reset | commands + exercises |
+| 45 | Networking with `nmcli`, hostname, firewalld, SSH keys; rootless Podman as a systemd service | commands + exercises |
+| 46 | Practice exam: 15 tasks and a script that checks the answers | `practice-exam/` |
+
+How I study each topic:
+
+1. Read the objective and write down the commands from memory.
+2. Do every exercise on a fresh lab VM (Rocky Linux 9 or AlmaLinux 9), **without** looking at the solution.
+3. Reboot the VM. Anything that did not survive the reboot counts as failed — the exam checks after a reboot too.
+4. Only then compare with the solution and note what I got wrong.
+
+## 🧪 Lab setup
+
+Any RHEL-compatible 9.x VM works. A minimal lab:
+
+- 1 VM, 2 vCPU, 2 GB RAM, one system disk + **two extra empty 5 GB disks** for the storage exercises
+- a snapshot taken right after install, so you can reset after each exercise
+
+## ✍️ Conventions
+
+- `#` prompt = run as root, `$` prompt = run as a normal user
+- Example addresses use the documentation ranges `192.0.2.0/24` and `198.51.100.0/24`, domains use `example.com`
+- Markdown is checked with [markdownlint](https://github.com/DavidAnson/markdownlint) on every push
+
+## 📄 License
+
+[CC BY 4.0](LICENSE) — reuse and adapt freely, with attribution.
+
+Related: [linux-ops-runbooks](https://github.com/ihebooo/linux-ops-runbooks) ·
+[ansible-rhel-baseline](https://github.com/ihebooo/ansible-rhel-baseline)
