@@ -1,6 +1,6 @@
 # Create and configure file systems
 
-Status: XFS / ext4 done (Day 42) — NFS, autofs and setgid directories come with Day 43
+Status: XFS / ext4 done (Day 42), setgid directories and permissions done (Day 43) — NFS and autofs come with Day 45
 
 ## What the exam expects
 
@@ -50,9 +50,20 @@ UUID=3c1f...  /app  xfs  defaults,noatime  0 0
 - fsck order: `0` for XFS (it has no boot-time fsck), `1` for `/`, `2` for other ext4.
 - After editing: `systemctl daemon-reload`, `mount -a`, `findmnt --verify`.
 
+## Shared directories and permission problems
+
+setgid directories, the sticky bit, `umask` and ACLs — with exercises — are in
+[08 — users and groups](../08-users-groups/README.md#permissions).
+
+Quick checklist when a user gets "Permission denied":
+
+1. `id user` — is the user really in the group (and logged in again since being added)?
+2. `namei -l /path/to/file` — every parent directory needs `x` for that user.
+3. `getfacl file` — an ACL or its `mask` may restrict access.
+4. `ls -Z file` — if the classic permissions are fine, it is probably SELinux ([09](../09-security/README.md)).
+
 ## Coming next
 
-- NFS client mounts and autofs (indirect and wildcard maps)
-- setgid directories for shared group folders, diagnosing permission problems
+- NFS client mounts and autofs (indirect and wildcard maps) — Day 45
 
 [Back to the study plan](../README.md)
