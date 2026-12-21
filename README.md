@@ -16,10 +16,10 @@ and exercises with solutions you can run on a lab VM.
 | --- | --- | --- |
 | 01 | [Understand and use essential tools](01-essential-tools/README.md) | planned |
 | 02 | [Create simple shell scripts](02-shell-scripts/README.md) | planned |
-| 03 | [Operate running systems](03-running-systems/README.md) | Day 44 |
+| 03 | [Operate running systems](03-running-systems/README.md) | ✅ notes + 5 exercises |
 | 04 | [Configure local storage](04-local-storage/README.md) | ✅ notes + 5 exercises |
 | 05 | [Create and configure file systems](05-file-systems/README.md) | XFS/ext4 + permissions ✅, NFS/autofs Day 45 |
-| 06 | [Deploy, configure and maintain systems](06-deploy-maintain/README.md) | Day 44 |
+| 06 | [Deploy, configure and maintain systems](06-deploy-maintain/README.md) | scheduling + services ✅ notes + 5 exercises, chrony/dnf/GRUB Day 46 |
 | 07 | [Manage basic networking](07-networking/README.md) | Day 45 |
 | 08 | [Manage users and groups](08-users-groups/README.md) | ✅ notes + 5 exercises |
 | 09 | [Manage security](09-security/README.md) | SELinux ✅ notes + 5 exercises, firewalld/SSH Day 45 |
@@ -33,7 +33,7 @@ and exercises with solutions you can run on a lab VM.
 | 41 | Repository, objectives, study plan | this README |
 | 42 | Storage: partitions, LVM create/extend, XFS, swap, `/etc/fstab` with UUIDs | ✅ [commands + 5 exercises](04-local-storage/README.md) |
 | 43 | Users, groups, permissions, ACLs, SELinux contexts, booleans and ports | ✅ [users + ACLs](08-users-groups/README.md), [SELinux](09-security/README.md): 2 × 5 exercises |
-| 44 | systemd services and targets, journald, cron, `at` and timers, rescue boot, root password reset | commands + exercises |
+| 44 | systemd services and targets, journald, cron, `at` and timers, rescue boot, root password reset | ✅ [running systems](03-running-systems/README.md), [scheduling + services](06-deploy-maintain/README.md): 2 × 5 exercises |
 | 45 | Networking with `nmcli`, hostname, firewalld, SSH keys, NFS/autofs; rootless Podman as a systemd service | commands + exercises |
 | 46 | Practice exam: 15 tasks and a script that checks the answers | `practice-exam/` |
 
