@@ -29,3 +29,15 @@ jobs:
             fi
           done
           exit "$rc"
+  examples:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: ShellCheck
+        run: shellcheck tests/*.sh
+      - name: Check the examples from the notes on Rocky Linux 9
+        run: |
+          docker run --rm -v "$PWD:/notes:ro" rockylinux:9 bash -c '
+            set -euo pipefail
+            dnf install -y -q NetworkManager firewalld openssh-server podman
+            /notes/tests/check-notes.sh'

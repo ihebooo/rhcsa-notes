@@ -18,12 +18,12 @@ and exercises with solutions you can run on a lab VM.
 | 02 | [Create simple shell scripts](02-shell-scripts/README.md) | planned |
 | 03 | [Operate running systems](03-running-systems/README.md) | ✅ notes + 5 exercises |
 | 04 | [Configure local storage](04-local-storage/README.md) | ✅ notes + 5 exercises |
-| 05 | [Create and configure file systems](05-file-systems/README.md) | XFS/ext4 + permissions ✅, NFS/autofs Day 45 |
+| 05 | [Create and configure file systems](05-file-systems/README.md) | ✅ notes + 2 exercises (NFS, autofs) |
 | 06 | [Deploy, configure and maintain systems](06-deploy-maintain/README.md) | scheduling + services ✅ notes + 5 exercises, chrony/dnf/GRUB Day 46 |
-| 07 | [Manage basic networking](07-networking/README.md) | Day 45 |
+| 07 | [Manage basic networking](07-networking/README.md) | ✅ notes + 5 exercises |
 | 08 | [Manage users and groups](08-users-groups/README.md) | ✅ notes + 5 exercises |
-| 09 | [Manage security](09-security/README.md) | SELinux ✅ notes + 5 exercises, firewalld/SSH Day 45 |
-| 10 | [Manage containers](10-containers/README.md) | Day 45 |
+| 09 | [Manage security](09-security/README.md) | ✅ notes + 8 exercises (SELinux, firewalld, SSH) |
+| 10 | [Manage containers](10-containers/README.md) | ✅ notes + 5 exercises |
 | — | [Practice exam + `check.sh`](practice-exam/README.md) | Day 46 |
 
 ## 🗓️ Study plan
@@ -34,7 +34,7 @@ and exercises with solutions you can run on a lab VM.
 | 42 | Storage: partitions, LVM create/extend, XFS, swap, `/etc/fstab` with UUIDs | ✅ [commands + 5 exercises](04-local-storage/README.md) |
 | 43 | Users, groups, permissions, ACLs, SELinux contexts, booleans and ports | ✅ [users + ACLs](08-users-groups/README.md), [SELinux](09-security/README.md): 2 × 5 exercises |
 | 44 | systemd services and targets, journald, cron, `at` and timers, rescue boot, root password reset | ✅ [running systems](03-running-systems/README.md), [scheduling + services](06-deploy-maintain/README.md): 2 × 5 exercises |
-| 45 | Networking with `nmcli`, hostname, firewalld, SSH keys, NFS/autofs; rootless Podman as a systemd service | commands + exercises |
+| 45 | Networking with `nmcli`, hostname, firewalld, SSH keys, NFS/autofs; rootless Podman as a systemd service | ✅ [networking](07-networking/README.md), [firewalld + SSH](09-security/README.md#firewalld), [NFS + autofs](05-file-systems/README.md#nfs-client), [containers](10-containers/README.md): 15 exercises |
 | 46 | Practice exam: 15 tasks and a script that checks the answers | `practice-exam/` |
 
 How I study each topic:
@@ -56,6 +56,8 @@ Any RHEL-compatible 9.x VM works. A minimal lab:
 - `#` prompt = run as root, `$` prompt = run as a normal user
 - Example addresses use the documentation ranges `192.0.2.0/24` and `198.51.100.0/24`, domains use `example.com`
 - Markdown is checked with [markdownlint](https://github.com/DavidAnson/markdownlint) on every push
+- The `nmcli`, firewalld, sshd and Quadlet examples are extracted from the notes and checked with the
+  real tools in a Rocky Linux 9 container ([`tests/check-notes.sh`](tests/check-notes.sh))
 
 ## 📄 License
 

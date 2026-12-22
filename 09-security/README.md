@@ -1,7 +1,7 @@
 # Manage security
 
-Status: SELinux done (Day 43) — `umask` is in [08 — users and groups](../08-users-groups/README.md),
-firewalld and SSH keys come with Day 45
+Status: ✅ notes + 8 exercises (SELinux Day 43, firewalld and SSH Day 45) — `umask` is in
+[08 — users and groups](../08-users-groups/README.md)
 
 ## What the exam expects
 
@@ -80,6 +80,62 @@ Read the denial: `scontext` = who (e.g. `httpd_t`), `tcontext` = what (file type
 `tclass` = file / dir / tcp_socket. Then pick the fix: wrong file type → `semanage fcontext`
 and `restorecon`; non-standard port → `semanage port`; feature switched off → a boolean.
 Do **not** use `audit2allow` to build custom modules at the exam — the intended fix is always one of these three.
+
+## firewalld
+
+```bash
+firewall-cmd --state
+firewall-cmd --get-active-zones                # which zone does my interface use?
+firewall-cmd --list-all                        # running rules of the default zone
+firewall-cmd --list-all --permanent            # saved rules
+firewall-cmd --get-services                    # known service names
+```
+
+```bash
+# open services and ports
+firewall-cmd --permanent --zone=public --add-service=http
+firewall-cmd --permanent --zone=public --add-port=8080/tcp
+firewall-cmd --permanent --zone=public --add-rich-rule='rule family="ipv4" source address="198.51.100.0/24" service name="mysql" accept'
+firewall-cmd --reload
+```
+
+- `--permanent` changes only the saved rules, no `--permanent` only the running ones. Use
+  `--permanent` and then `--reload`, or test first and save with `--runtime-to-permanent`.
+- Without `--zone` the command uses the **default** zone. Check that your interface is in it.
+- Remove with `--remove-service=` / `--remove-port=`.
+- Test from **another** host: traffic to `localhost` is always accepted.
+
+## SSH keys
+
+```bash
+ssh-keygen -t ed25519                          # on the client; a passphrase is recommended
+ssh-copy-id alice@server1.example.com          # appends the .pub key on the server
+ssh alice@server1.example.com                  # no account password asked
+ssh -v alice@server1.example.com               # why was my key refused? (client side)
+journalctl -u sshd -n 20                       # … and the server side
+```
+
+What the server needs: `~/.ssh` mode `700`, `~/.ssh/authorized_keys` mode `600`, both owned by
+the user, home directory not writable by others, and the right SELinux type
+(`restorecon -Rv ~/.ssh`).
+
+Server settings go into a drop-in file:
+
+```text
+# /etc/ssh/sshd_config.d/00-lab.conf
+PermitRootLogin no
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+```
+
+```bash
+sshd -t && systemctl reload sshd               # check the syntax before the reload
+sshd -T | grep -Ei 'permitroot|passwordauth'   # the values sshd really uses
+```
+
+For most sshd settings the **first** value found wins, and the drop-ins are read before the
+rest of `sshd_config`. That is why the file is called `00-…`. Keep your session open and test
+the login in a second one before you log out.
 
 ## Exercises
 
@@ -177,12 +233,80 @@ Without the boolean the denial shows `httpd_t` trying to read `user_home_dir_t`.
 
 </details>
 
+### Exercise 6 — firewall
+
+HTTP is open for everybody. TCP port 3306 (service `mysql`) is open only for `198.51.100.0/24`.
+Both survive a reboot.
+
+<details>
+<summary>Solution</summary>
+
+```bash
+firewall-cmd --permanent --add-service=http
+firewall-cmd --permanent --add-rich-rule='rule family="ipv4" source address="198.51.100.0/24" service name="mysql" accept'
+firewall-cmd --reload
+firewall-cmd --list-all
+```
+
+</details>
+
+### Exercise 7 — key login only
+
+User `alice` logs in with a key. Passwords are refused for everybody, root cannot log in over SSH.
+
+<details>
+<summary>Solution</summary>
+
+```bash
+useradd alice && passwd alice                  # on the server
+ssh-keygen -t ed25519                          # on the client
+ssh-copy-id alice@server1.example.com          # while passwords still work!
+```
+
+Only when the key login works, on the server:
+
+```bash
+cat > /etc/ssh/sshd_config.d/00-lab.conf <<'EOF'
+PermitRootLogin no
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+EOF
+sshd -t && systemctl reload sshd
+```
+
+Check from the client; it must answer "Permission denied (publickey…)":
+
+```bash
+ssh -o PubkeyAuthentication=no alice@server1.example.com
+```
+
+</details>
+
+### Exercise 8 — SSH on a second port
+
+sshd listens on 22 **and** 2222, SELinux enforcing, reachable from other hosts.
+
+<details>
+<summary>Solution</summary>
+
+```bash
+printf 'Port 22\nPort 2222\n' > /etc/ssh/sshd_config.d/01-port.conf
+semanage port -a -t ssh_port_t -p tcp 2222
+firewall-cmd --permanent --add-port=2222/tcp && firewall-cmd --reload
+sshd -t && systemctl restart sshd
+ss -tlnp | grep sshd
+```
+
+</details>
+
 ## Common mistakes
 
 - `chcon` instead of `semanage fcontext` + `restorecon` — works until the next relabel.
 - `setsebool` without `-P` — the boolean resets at reboot.
 - Adding the firewall port but not the SELinux port label (or the other way round).
 - Forgetting the regex `'(/.*)?'` — then only the directory itself gets the new type, not its content.
+- `firewall-cmd` without `--permanent` (gone after a reboot) or without `--reload` (not active yet).
+- Switching off SSH passwords before the key login was tested.
 - Disabling SELinux to "fix" a problem. It counts as a failed task.
 
 [Back to the study plan](../README.md)
