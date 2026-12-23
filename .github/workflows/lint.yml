@@ -34,10 +34,33 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: ShellCheck
-        run: shellcheck tests/*.sh
+        run: shellcheck tests/*.sh practice-exam/*.sh
       - name: Check the examples from the notes on Rocky Linux 9
         run: |
           docker run --rm -v "$PWD:/notes:ro" rockylinux:9 bash -c '
             set -euo pipefail
             dnf install -y -q NetworkManager firewalld openssh-server podman
             /notes/tests/check-notes.sh'
+  practice-exam:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # The runner's AppArmor profiles match by path, so they would also confine the
+      # programs with the same path inside the Rocky Linux container.
+      - name: Unload the host's AppArmor profiles for chronyd and unix_chkpwd
+        run: |
+          for p in usr.sbin.chronyd unix-chkpwd; do
+            if [ -e "/etc/apparmor.d/$p" ]; then
+              sudo apparmor_parser -R "/etc/apparmor.d/$p" || true
+            fi
+          done
+      - name: Fresh system scores 0, solutions score full points
+        run: |
+          rc=0
+          tests/run-exam.sh > exam.log 2>&1 || rc=$?
+          cat exam.log
+          if [ "$rc" -ne 0 ]; then
+            # an annotation is readable on the run page without opening the log
+            echo "::error title=Practice exam test failed::$(tail -n 80 exam.log | awk '{gsub(/%/, "%25"); printf "%s%%0A", $0}')"
+          fi
+          exit "$rc"

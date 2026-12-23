@@ -1,7 +1,7 @@
 # Deploy, configure and maintain systems
 
-Status: scheduling + services ✅ notes + 5 exercises (Day 44) — chrony, `dnf` repositories
-and boot loader settings follow with the practice exam (Day 46)
+Status: ✅ notes + 5 exercises (Day 44); chrony, `dnf` repositories and boot loader settings added
+with the [practice exam](../practice-exam/README.md) (Day 46)
 
 ## What the exam expects
 
@@ -128,6 +128,55 @@ EOF
 systemd-tmpfiles --create /etc/tmpfiles.d/scratch.conf   # create the directory now
 systemd-tmpfiles --clean                                 # what the daily timer runs
 ```
+
+## Time synchronisation with chrony
+
+```bash
+timedatectl                                  # time zone, clock synchronised or not
+timedatectl set-timezone Europe/Paris        # names: timedatectl list-timezones
+vi /etc/chrony.conf                          # server ntp.example.com iburst
+systemctl enable --now chronyd
+systemctl restart chronyd                    # after a change in the file
+chronyc sources -v                           # ^* = the server in use, ^? = not reachable
+```
+
+`server` is one machine, `pool` a name with several addresses. `iburst` makes the first
+synchronisation faster.
+
+## Software with dnf
+
+```ini
+# /etc/yum.repos.d/tools.repo
+[tools]
+name=Internal tools
+baseurl=http://repo.example.com/tools
+enabled=1
+gpgcheck=1
+gpgkey=http://repo.example.com/RPM-GPG-KEY-tools
+```
+
+```bash
+dnf repolist --all                           # every repository, enabled or not
+dnf --enablerepo=tools install mytool        # use a disabled repository once
+dnf provides '*/semanage'                    # which package contains this file?
+dnf history                                  # past transactions
+dnf history undo last                        # revert the last one
+```
+
+The part in brackets is the repository ID. It must be unique.
+
+## Boot loader settings
+
+```bash
+grubby --info=ALL                            # kernels and their arguments
+grubby --update-kernel=ALL --args='audit=1'  # add an argument to every kernel
+grubby --update-kernel=ALL --remove-args='quiet'
+grubby --default-kernel
+cat /proc/cmdline                            # what the running kernel got (after a reboot)
+```
+
+The menu timeout is `GRUB_TIMEOUT` in `/etc/default/grub`. Changes in that file need
+`grub2-mkconfig -o /boot/grub2/grub.cfg`.
 
 ## Exercises
 

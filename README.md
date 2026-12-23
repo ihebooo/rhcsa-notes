@@ -19,12 +19,12 @@ and exercises with solutions you can run on a lab VM.
 | 03 | [Operate running systems](03-running-systems/README.md) | ✅ notes + 5 exercises |
 | 04 | [Configure local storage](04-local-storage/README.md) | ✅ notes + 5 exercises |
 | 05 | [Create and configure file systems](05-file-systems/README.md) | ✅ notes + 2 exercises (NFS, autofs) |
-| 06 | [Deploy, configure and maintain systems](06-deploy-maintain/README.md) | scheduling + services ✅ notes + 5 exercises, chrony/dnf/GRUB Day 46 |
+| 06 | [Deploy, configure and maintain systems](06-deploy-maintain/README.md) | ✅ notes + 5 exercises |
 | 07 | [Manage basic networking](07-networking/README.md) | ✅ notes + 5 exercises |
 | 08 | [Manage users and groups](08-users-groups/README.md) | ✅ notes + 5 exercises |
 | 09 | [Manage security](09-security/README.md) | ✅ notes + 8 exercises (SELinux, firewalld, SSH) |
 | 10 | [Manage containers](10-containers/README.md) | ✅ notes + 5 exercises |
-| — | [Practice exam + `check.sh`](practice-exam/README.md) | Day 46 |
+| — | [Practice exam + `check.sh`](practice-exam/README.md) | ✅ 15 tasks + solutions |
 
 ## 🗓️ Study plan
 
@@ -35,7 +35,7 @@ and exercises with solutions you can run on a lab VM.
 | 43 | Users, groups, permissions, ACLs, SELinux contexts, booleans and ports | ✅ [users + ACLs](08-users-groups/README.md), [SELinux](09-security/README.md): 2 × 5 exercises |
 | 44 | systemd services and targets, journald, cron, `at` and timers, rescue boot, root password reset | ✅ [running systems](03-running-systems/README.md), [scheduling + services](06-deploy-maintain/README.md): 2 × 5 exercises |
 | 45 | Networking with `nmcli`, hostname, firewalld, SSH keys, NFS/autofs; rootless Podman as a systemd service | ✅ [networking](07-networking/README.md), [firewalld + SSH](09-security/README.md#firewalld), [NFS + autofs](05-file-systems/README.md#nfs-client), [containers](10-containers/README.md): 15 exercises |
-| 46 | Practice exam: 15 tasks and a script that checks the answers | `practice-exam/` |
+| 46 | Practice exam: 15 tasks and a script that checks the answers; chrony, `dnf` repositories, GRUB | ✅ [exam](practice-exam/README.md), [solutions](practice-exam/solutions.md), [notes](06-deploy-maintain/README.md#time-synchronisation-with-chrony) |
 
 How I study each topic:
 
@@ -58,6 +58,8 @@ Any RHEL-compatible 9.x VM works. A minimal lab:
 - Markdown is checked with [markdownlint](https://github.com/DavidAnson/markdownlint) on every push
 - The `nmcli`, firewalld, sshd and Quadlet examples are extracted from the notes and checked with the
   real tools in a Rocky Linux 9 container ([`tests/check-notes.sh`](tests/check-notes.sh))
+- The practice exam solutions for tasks 2 to 10 are applied and checked in a Rocky Linux 9 container with
+  systemd ([`tests/run-exam.sh`](tests/run-exam.sh)); the other tasks need a real VM
 
 ## 📄 License
 
